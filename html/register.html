@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayıt Ol | Otopark Takip</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="icon" href="../img/favicon.png">
+  <meta name="description" content="OTS Otopark Takip Sistemi: anlaşmalı otoparklar, boş park yerleri ve online ödeme.">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-100 text-slate-800">
+<header id="navbar" class="min-h-[81px] border-b-4 border-accent bg-white shadow-sm"></header>
+
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  <div id="flash"></div>
+
+  <div class="mx-auto max-w-md rounded-xl bg-white p-6 shadow sm:p-8">
+    <h1 class="text-2xl font-bold">Kayıt Ol</h1>
+    <p class="mt-1 text-sm text-slate-600">Sürücü veya otopark işletmecisi olarak hesap oluşturun.</p>
+
+    <form id="register-form" class="mt-6 space-y-4" enctype="multipart/form-data" novalidate>
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="role">Hesap türü</label>
+        <select id="role" name="role"
+                class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+          <option value="driver">Sürücü</option>
+          <option value="manager">Otopark İşletmecisi (onay gerekir)</option>
+        </select>
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="role"></p>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="name">Ad Soyad</label>
+        <input id="name" name="name" type="text"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="name"></p>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="email">E-posta</label>
+        <input id="email" name="email" type="email" autocomplete="username"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="email"></p>
+      </div>
+
+<div><label class="mb-1 block text-sm font-medium" for="phone">Cep telefonu</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="phone"></p></div>
+      <div id="loc-wrap" class="hidden space-y-4"><div><label class="mb-1 block text-sm font-medium" for="parking_name">Otopark adı</label><input id="parking_name" name="parking_name" type="text"  class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="parking_name"></p></div>
+<div><label class="mb-1 block text-sm font-medium" for="city">Şehir</label><select id="city" name="city" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><option value="">Şehir seçin</option></select><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="city"></p></div>
+<div id="district-wrap"><label class="mb-1 block text-sm font-medium" for="district">İlçe</label><input id="district" name="district"  class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="district"></p></div>
+<p class="text-sm">Konumu haritaya tıklayarak seçin.</p><div id="map" class="map"></div>
+<div class="grid grid-cols-2 gap-2"><div><label class="mb-1 block text-sm font-medium" for="latitude">Enlem</label><input id="latitude" name="latitude" type="number" step="any" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="latitude"></p></div>
+<div><label class="mb-1 block text-sm font-medium" for="longitude">Boylam</label><input id="longitude" name="longitude" type="number" step="any" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="longitude"></p></div>
+</div>
+</div>
+      <div id="plate-wrap">
+        <label class="mb-1 block text-sm font-medium" for="plate">Plaka</label>
+        <input id="plate" name="plate" type="text" maxlength="12" placeholder="58ABC058"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="plate"></p>
+      </div>
+
+      <div id="doc-wrap" class="hidden">
+        <label class="mb-1 block text-sm font-medium" for="document">İşletme belgesi (PDF, JPG, PNG · en fazla 5 MB)</label>
+        <input id="document" name="document" type="file"
+               accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm file:mr-3 file:rounded file:border-0 file:bg-indigo-50 file:px-3 file:py-1 file:text-indigo-700">
+        <p class="mt-1 text-xs text-slate-600">Ruhsat, vergi levhası veya işletme izni gibi bir belge. Yalnızca süper admin görebilir.</p>
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="document"></p>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="password">Şifre</label>
+        <input id="password" name="password" type="password" autocomplete="new-password"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="password"></p>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="password_confirm">Şifre (tekrar)</label>
+        <input id="password_confirm" name="password_confirm" type="password" autocomplete="new-password"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="password_confirm"></p>
+      </div>
+
+      <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">Kayıt Ol</button>
+    </form>
+
+    <p class="mt-4 text-center text-sm text-slate-600">Hesabınız var mı?
+      <a href="login.html" class="font-medium text-indigo-600 hover:underline">Giriş yapın</a></p>
+  </div>
+</main>
+
+<footer class="mt-8 border-t border-slate-200 py-6 text-center text-xs text-slate-600">
+  &copy; <span id="year"></span> Otopark Takip Sistemi
+</footer>
+
+<script defer src="../js/app.js"></script>
+<script defer src="../js/pages/register.js"></script>
+</body>
+</html>

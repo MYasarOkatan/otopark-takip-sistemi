@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Park Yeri Seç | Otopark Takip</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="icon" href="../img/favicon.png">
+  <meta name="description" content="OTS Otopark Takip Sistemi: anlaşmalı otoparklar, boş park yerleri ve online ödeme.">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-100 text-slate-800">
+<header id="navbar" class="min-h-[81px] border-b-4 border-accent bg-white shadow-sm"></header>
+
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  <div id="flash"></div>
+
+  <h1 class="text-2xl font-bold">Boş Park Yerleri</h1>
+  <p class="text-sm text-slate-600">Liste 30 saniyede bir otomatik güncellenir. Bir slota tıklayarak yerinizi ayırın.</p>
+
+  <div id="active-warning" class="mt-4 hidden rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-800">
+    Aktif bir parkınız var. Yeni yer seçmek için önce
+    <a href="checkout.html" class="font-semibold underline">çıkış yapıp ödeme</a> yapın.
+  </div>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <div><label class="mb-1 block text-sm font-medium" for="q">Ara</label><input id="q" type="search" placeholder="Otopark, ilçe veya kat" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+    <div><label class="mb-1 block text-sm font-medium" for="city">Şehir</label><select id="city" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><option value="">Tüm şehirler</option></select></div>
+  </div>
+  <p id="where" class="mt-2 text-sm" role="status"></p>
+  <div id="floors" class="mt-6 space-y-6"></div>
+</main>
+
+<footer class="mt-8 border-t border-slate-200 py-6 text-center text-xs text-slate-600">
+  &copy; <span id="year"></span> Otopark Takip Sistemi
+</footer>
+
+<script defer src="../js/app.js"></script>
+<script defer src="../js/pages/select_slot.js"></script>
+</body>
+</html>

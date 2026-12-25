@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş Yap | Otopark Takip</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="icon" href="../img/favicon.png">
+  <meta name="description" content="OTS Otopark Takip Sistemi: anlaşmalı otoparklar, boş park yerleri ve online ödeme.">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-100 text-slate-800">
+<header id="navbar" class="min-h-[81px] border-b-4 border-accent bg-white shadow-sm"></header>
+
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  <div id="flash"></div>
+
+  <div class="mx-auto max-w-md rounded-xl bg-white p-6 shadow sm:p-8">
+    <h1 class="text-2xl font-bold">Giriş Yap</h1>
+    <p class="mt-1 text-sm text-slate-600">Hesabınıza erişmek için bilgilerinizi girin.</p>
+
+    <form id="login-form" class="mt-6 space-y-4" novalidate>
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="email">E-posta</label>
+        <input id="email" name="email" type="email" autocomplete="username"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="email"></p>
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="password">Şifre</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <p class="field-error mt-1 text-sm font-medium text-red-600" data-for="password"></p>
+      </div>
+      <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">Giriş Yap</button>
+    </form>
+
+    <p class="mt-4 text-center text-sm text-slate-600">Hesabınız yok mu?
+      <a href="register.html" class="font-medium text-indigo-600 hover:underline">Kayıt olun</a></p>
+  </div>
+<form id="guest-form" class="mx-auto mt-6 max-w-md space-y-4 rounded-xl border-t-4 border-accent bg-white p-6 shadow sm:p-8" novalidate>
+<h2 class="text-xl font-bold">Misafir Girişi</h2><p class="text-sm">Üye olmadan park yeri seçin.</p>
+<div><label class="mb-1 block text-sm font-medium" for="first_name">Ad</label><input id="first_name" name="first_name" type="text"  class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="first_name"></p></div>
+<div><label class="mb-1 block text-sm font-medium" for="last_name">Soyad</label><input id="last_name" name="last_name" type="text"  class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="last_name"></p></div>
+<div><label class="mb-1 block text-sm font-medium" for="phone">Cep telefonu</label><input id="phone" name="phone" type="tel"  class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="phone"></p></div>
+<div><label class="mb-1 block text-sm font-medium" for="plate">Plaka</label><input id="plate" name="plate" type="text" maxlength="12" class="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><p class="field-error mt-1 text-sm font-medium text-red-700" data-for="plate"></p></div>
+<button class="w-full rounded-lg bg-accent px-4 py-2.5 font-semibold text-slate-900">Misafir Olarak Devam Et</button></form>
+</main>
+
+<footer class="mt-8 border-t border-slate-200 py-6 text-center text-xs text-slate-600">
+  &copy; <span id="year"></span> Otopark Takip Sistemi
+</footer>
+
+<script defer src="../js/app.js"></script>
+<script defer src="../js/pages/login.js"></script>
+</body>
+</html>

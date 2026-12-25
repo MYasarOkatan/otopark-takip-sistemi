@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Süper Admin Paneli | Otopark Takip</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="icon" href="../img/favicon.png">
+  <meta name="description" content="OTS Otopark Takip Sistemi: anlaşmalı otoparklar, boş park yerleri ve online ödeme.">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-100 text-slate-800">
+<header id="navbar" class="min-h-[81px] border-b-4 border-accent bg-white shadow-sm"></header>
+
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  <div id="flash"></div>
+
+  <h1 class="text-2xl font-bold">Sistem Yönetimi</h1>
+
+  <section class="mt-6 rounded-xl bg-white p-5 shadow">
+    <h2 class="font-semibold">Onay Bekleyen İşletmeciler
+      <span id="pending-count" class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">0</span></h2>
+    <div id="pending"></div>
+  </section>
+
+  <section class="mt-6 rounded-xl bg-white p-5 shadow">
+    <h2 class="font-semibold">Kullanıcılar</h2>
+    <div id="users" class="mt-3 space-y-3"></div>
+  </section>
+
+  <section class="mt-6 rounded-xl bg-white p-5 shadow">
+    <h2 class="font-semibold">Son Sistem Logları</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="min-w-full text-left text-xs">
+        <thead class="uppercase text-slate-600">
+          <tr><th class="py-2 pr-3">Zaman</th><th class="py-2 pr-3">Kullanıcı</th><th class="py-2 pr-3">İşlem</th><th class="py-2 pr-3">Detay</th><th class="py-2">IP</th></tr>
+        </thead>
+        <tbody id="logs" class="divide-y"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-8 border-t border-slate-200 py-6 text-center text-xs text-slate-600">
+  &copy; <span id="year"></span> Otopark Takip Sistemi
+</footer>
+
+<script defer src="../js/app.js"></script>
+<script defer src="../js/pages/admin_dashboard.js"></script>
+</body>
+</html>

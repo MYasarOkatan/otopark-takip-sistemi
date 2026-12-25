@@ -1,0 +1,25 @@
+/* =========================================================
+   Otopark Takip Sistemi - Tailwind dışında kalan özel stiller
+   (Asıl tasarım Tailwind sınıfları ile HTML ve JS içinde yapılır.)
+   ========================================================= */
+
+/* Hatalı form alanı: js/app.js setErrors() bu sınıfı ekler */
+.invalid {
+  border-color: #ef4444 !important;
+}
+.invalid:focus {
+  --tw-ring-color: rgba(239, 68, 68, .3);
+}
+
+/* Boş hata metni yer kaplamasın */
+.field-error:empty {
+  display: none;
+}
+
+/* Yumuşak kaydırma ve mobilde dokunma hedefi */
+html {
+  scroll-behavior: smooth;
+}
+button, [type="submit"] {
+  touch-action: manipulation;
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Sayfa | Otopark Takip</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="icon" href="../img/favicon.png">
+  <meta name="description" content="OTS Otopark Takip Sistemi: anlaşmalı otoparklar, boş park yerleri ve online ödeme.">
+</head>
+<body class="flex min-h-screen flex-col bg-slate-100 text-slate-800">
+<header id="navbar" class="min-h-[81px] border-b-4 border-accent bg-white shadow-sm"></header>
+
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+  <div id="flash"></div>
+
+  <section class="rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-12 text-white shadow sm:px-10">
+    <h1 class="text-3xl font-extrabold sm:text-4xl">Akıllı Otopark Takip Sistemi</h1>
+    <p class="mt-3 max-w-2xl text-indigo-100">Otoparka yaklaşırken boş yerleri anında görün, yerinizi seçin ve çıkışta ödemenizi online tamamlayın.</p>
+    <div class="mt-6 flex flex-wrap gap-3" id="hero-actions"></div>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-bold">Otopark Listesi</h2>
+    <div id="floors" class="mt-4 space-y-6"></div>
+  </section>
+</main>
+
+<footer class="mt-8 border-t border-slate-200 py-6 text-center text-xs text-slate-600">
+  &copy; <span id="year"></span> Otopark Takip Sistemi
+</footer>
+
+<script defer src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Ana sayfa: misafirler için otopark / kat listesi */
+App.boot().then(async function (user) {
+  const UI = App.UI;
+  const hero = document.getElementById('hero-actions');
+  hero.innerHTML = user
+    ? '<a class="rounded-lg bg-white px-5 py-2.5 font-semibold text-indigo-700" href="' + App.homeFor(user.role) + '">Panelime Git</a>'
+    : '<a class="rounded-lg bg-white px-5 py-2.5 font-semibold text-indigo-700" href="register.html">Kayıt Ol</a>'
+      + '<a class="rounded-lg border border-white/60 px-5 py-2.5 font-semibold text-white hover:bg-white/10" href="login.html">Giriş Yap</a>';
+
+  const box = document.getElementById('floors');
+  try {
+    const data = await App.api('public_floors.php');
+    if (!data.floors.length) {
+      box.innerHTML = '<p class="rounded-lg bg-white p-6 text-slate-600 shadow">Henüz tanımlı otopark bulunmuyor.</p>';
+      return;
+    }
+    // Katları otoparka göre grupla
+    const parks = new Map();
+    data.floors.forEach(function (f) {
+      if (!parks.has(f.manager_name)) parks.set(f.manager_name, []);
+      parks.get(f.manager_name).push(f);
+    });
+
+    function floorCard(f) {
+      const p = App.pct(f.total - f.empty_count, f.total);
+      return '<div class="rounded-lg border border-slate-200 p-4">'
+        + '<div class="flex items-start justify-between gap-2">'
+        +   '<h4 class="font-semibold">' + App.esc(f.floor_name) + '</h4>'
+        +   '<span class="' + UI.badge + '">' + App.money(f.hourly_rate) + '/saat</span>'
+        + '</div>'
+        + '<p class="mt-4 text-sm"><span class="text-2xl font-bold text-green-700">' + f.empty_count + '</span> / ' + f.total + ' boş</p>'
+        + UI.progress(p)
+        + '<p class="mt-1 text-xs text-slate-600">Doluluk %' + p + '</p>'
+        + '</div>';
+    }
+
+    box.innerHTML = Array.from(parks, function (entry) {
+      const floors = entry[1];
+      const empty = floors.reduce(function (t, f) { return t + f.empty_count; }, 0);
+      const total = floors.reduce(function (t, f) { return t + f.total; }, 0);
+      return '<section class="' + UI.card + '">'
+        + '<h3 class="text-lg font-bold">' + App.esc(entry[0]) + '</h3>'
+        + '<p class="text-sm text-slate-600">' + empty + ' / ' + total + ' boş yer</p>'
+        + '<div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">' + floors.map(floorCard).join('') + '</div>'
+        + '</section>';
+    }).join('');
+  } catch (e) {
+    box.innerHTML = '<p class="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">' + App.esc(e.message) + '</p>';
+  }
+});
+});
+</script>
+</body>
+</html>

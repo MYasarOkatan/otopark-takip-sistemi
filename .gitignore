@@ -1,0 +1,11 @@
+# Gizli ayarlar
+php/includes/mail_config.php
+# Kullanıcıların yüklediği belgeler
+storage/documents/*
+!storage/documents/.htaccess
+# Diğer
+*.zip
+*.rar
+*.log
+.vscode/
+Thumbs.db
